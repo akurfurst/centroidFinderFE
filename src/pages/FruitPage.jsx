@@ -28,6 +28,12 @@ export default function FruitPage() {
         setFruits(oldFruits => oldFruits.filter(el => el !== target))
     }
 
+    //TODO
+    function slicePosition({x, y}) {
+        // If Fruit is at position
+        // Slice the Fruit
+    }
+
     // Updates the game every tick
     useEffect(() => {
 

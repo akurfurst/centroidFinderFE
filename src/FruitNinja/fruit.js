@@ -68,5 +68,13 @@ export default class Fruit {
 
         return isUnderScreen && isFalling;
     }
+
+    /**
+     * Returns whether the Fruit overlaps the given point
+     */
+    // TODO
+    overlapsPosition(point) {
+        return false;
+    }
 }
 
