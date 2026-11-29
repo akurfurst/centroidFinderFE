@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import Fruit from "../FruitNinja/fruit"
-import FruitCanvas from "../components/FruitCanvas";
 
 const TEMP_FRUIT_OPTIONS = {
     position: {x: 50, y: 50},
     velocity: {x: 5, y: 10}
 }
+
+// The game canvas size
+const CANVAS_WIDTH = 600;
+const CANVAS_HEIGHT = 300;
 
 // In milliseconds
 const TICK_RATE = 20;
@@ -18,6 +21,7 @@ export default function FruitPage() {
     const [tick, setTick] = useState(0);
     const lastUpdate = useRef(0);
     const [fruits, setFruits] = useState([]);
+    const canvasRef = useRef(null);
 
     function addFruit() {
         const newFruit = new Fruit(TEMP_FRUIT_OPTIONS);
@@ -32,36 +36,59 @@ export default function FruitPage() {
     function slicePosition({x, y}) {
         // If Fruit is at position
         // Slice the Fruit
+
     }
 
     // Updates the game every tick
     useEffect(() => {
+        function render() {
+            const canvas = canvasRef.current;
+            if (canvas == null) return;
+            const context = canvas.getContext('2d');
 
-        // Prevent updating on the same tick
-        if (lastUpdate.current == tick.current) return;
-        // Update each fruit
-        fruits.forEach(fruit => {
-            fruit.update();
-            if (fruit.isOutOfBounds) removeFruit(fruit); 
-        });
-        lastUpdate.current = tick;
+            // Clear the canvas
+            context.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+            // Render fruit
+            fruits.forEach(fruit => {
+                fruit.drawToCanvas(canvas);
+            });
+        }
 
-        // Never abort
+        function stepPhysics() {
+            // Prevent updating on the same tick
+            if (lastUpdate.current == tick.current) return;
+            // Update each fruit
+            fruits.forEach(fruit => {
+                fruit.update();
+                if (fruit.isOutOfBounds) removeFruit(fruit);
+            });
+            lastUpdate.current = tick;
+        }
+
+        stepPhysics();
+        render();
+
+        // Unclear where to abort
         return;
     }, [fruits, tick])
 
     // Create tick-interval
     useEffect(() => {
         const tickInterval = setInterval(() => {
-            setTick((old) => old+1);
+            setTick((old) => {
+                if (lastUpdate.current != old) console.warn("Did not render previous tick"); 
+                return old+1
+            });
         }, TICK_RATE)
         return () => clearInterval(tickInterval);
     }, []);
 
     return (
         <>
-            <button onClick={addFruit} />
-            <FruitCanvas fruits={fruits} tick={tick}/>
+            <button onClick={addFruit}>Add</button>
+            <div>
+                <canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
+            </div>
         </>
     )
 
