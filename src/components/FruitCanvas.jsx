@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
  * @param {FruitCanvasProps} props 
  * @returns 
  */
-export default function FruitCanvas({ fruits }) {
+export default function FruitCanvas({ fruits, tick }) {
     const canvasRef = useRef(null);
 
     useEffect(() => {
@@ -18,11 +18,11 @@ export default function FruitCanvas({ fruits }) {
         fruits.forEach(fruit => {
             fruit.drawToCanvas(canvas);
         });
-    }, [fruits])
+    }, [fruits, tick])
 
     return (
         <div>
-            <canvas ref={canvasRef} width="300" height="150" />
+            <canvas ref={canvasRef} width="600" height="300" />
         </div>
     )
 }

@@ -1,13 +1,17 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Fruit from "../FruitNinja/fruit"
 import FruitCanvas from "../components/FruitCanvas";
 
 const TEMP_FRUIT_OPTIONS = {
     position: {x: 50, y: 50},
-    velocity: {x: 0, y: 0}
+    velocity: {x: 5, y: 10}
 }
 
+const TICK_RATE = 20;
+
 export default function FruitPage() {
+    const [tick, setTick] = useState(0);
+    const lastUpdate = useRef(0);
     const [fruits, setFruits] = useState([]);
 
     function addFruit() {
@@ -15,11 +19,33 @@ export default function FruitPage() {
         setFruits(oldFruits => [newFruit, ...oldFruits]);
     }
 
-    
+    // Updates the game every tick
+    useEffect(() => {
+
+        // Prevent updating on the same tick
+        if (lastUpdate.current == tick.current) return;
+        // Update each fruit
+        fruits.forEach(fruit => {
+            fruit.update();
+        });
+        lastUpdate.current = tick;
+
+        // Never abort
+        return;
+    }, [fruits, tick])
+
+    // Create tick-interval
+    useEffect(() => {
+        const tickInterval = setInterval(() => {
+            setTick((old) => old+1);
+        }, TICK_RATE)
+        return () => clearInterval(tickInterval);
+    }, []);
+
     return (
         <>
             <button onClick={addFruit} />
-            <FruitCanvas fruits={fruits}/>
+            <FruitCanvas fruits={fruits} tick={tick}/>
         </>
     )
 

@@ -2,6 +2,8 @@
 const TEMP_WIDTH = 50;
 const TEMP_HEIGHT = 50;
 
+const TEMP_GRAVITY = 1;
+
 /** 
  * Fruit represents an object with position and velocity
  * 
@@ -35,9 +37,17 @@ export default class Fruit {
      * @param {HTMLCanvasElement} canvas The canvas to draw the fruit to
      */
     drawToCanvas(canvas) {
-        console.log(this);
         const context = canvas.getContext('2d');
         context.fillRect(this.position.x,this.position.y, TEMP_WIDTH, TEMP_HEIGHT)
+    }
+
+    update() {
+        // Translate position based on Velocity
+        this.position.x += this.velocity.x
+        this.position.y -= this.velocity.y
+
+        // Update velocity based on acceleration (gravity)
+        this.velocity.y -= TEMP_GRAVITY
     }
 }
 
