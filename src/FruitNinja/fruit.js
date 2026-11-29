@@ -37,12 +37,15 @@ export default class Fruit {
      */
     drawToCanvas(canvas) {
         const context = canvas.getContext('2d');
-        context.fillRect(
+        // Define Fruit's shape and draw it to canvas
+        const path = new Path2D();
+        path.rect(
             this.position.x,
             canvas.height - this.position.y, // Flip Y (because what maniac makes the top of the canvas 0)
             TEMP_WIDTH,
             TEMP_HEIGHT
         )
+        context.fill(path);
     }
 
     /**
