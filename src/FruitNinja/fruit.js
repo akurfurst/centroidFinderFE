@@ -37,13 +37,18 @@ export default class Fruit {
      */
     drawToCanvas(canvas) {
         const context = canvas.getContext('2d');
-        context.fillRect(this.position.x,this.position.y, TEMP_WIDTH, TEMP_HEIGHT)
+        context.fillRect(
+            this.position.x,
+            canvas.height - this.position.y, // Flip Y (because what maniac makes the top of the canvas 0)
+            TEMP_WIDTH,
+            TEMP_HEIGHT
+        )
     }
 
     update() {
         // Translate position based on Velocity
         this.position.x += this.velocity.x
-        this.position.y -= this.velocity.y
+        this.position.y += this.velocity.y
 
         // Update velocity based on acceleration (gravity)
         this.velocity.y -= TEMP_GRAVITY
