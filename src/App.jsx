@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 
 import PreviewPage from "./pages/PreviewPage.jsx";
 import Videos from "./pages/Videos.jsx";
+import FruitPage from "./pages/FruitPage.jsx";
 
 
 /**
@@ -20,6 +21,7 @@ function App() {
           <Route path="videos/:videoPath" element={<PreviewPage />} />
           <Route path="videos" element={<Videos />} />
           <Route path="failure" element={<PreviewPage videoPath={"null"} />} />
+          <Route path="fruit" element={<FruitPage />} />
         </Routes>
       </BrowserRouter>
     </>

@@ -1,0 +1,43 @@
+
+const TEMP_WIDTH = 50;
+const TEMP_HEIGHT = 50;
+
+/** 
+ * Fruit represents an object with position and velocity
+ * 
+ * @typedef {Object} Fruit
+ * @property {Vector2D} position Position of the Fruit
+ * @property {Vector2D} velocity Velocity of the Fruit
+ * @property {(canvas: HTMLCanvasElement) => void} drawToCanvas - Draws the fruit onto the given canvas
+ * 
+ * @typedef {Object} Vector2D
+ * @property {number} x The x-coordinate
+ * @property {number} y The y-coordinate
+ */
+export default class Fruit {
+    /**
+     * Creates a new Fruit with the given options
+     * 
+     * @typedef {Object} FruitOptions
+     * @property {Vector2D} position 
+     * @property {Vector2D} velocity 
+     * 
+     * @param {FruitOptions} options
+     */
+    constructor({position, velocity}) {
+        console.log(position);
+        this.position = position;
+        this.velocity = velocity;
+    }
+
+    /**
+     * Draws the Fruit onto the given canvas
+     * @param {HTMLCanvasElement} canvas The canvas to draw the fruit to
+     */
+    drawToCanvas(canvas) {
+        console.log(this);
+        const context = canvas.getContext('2d');
+        context.fillRect(this.position.x,this.position.y, TEMP_WIDTH, TEMP_HEIGHT)
+    }
+}
+
