@@ -45,6 +45,9 @@ export default class Fruit {
         )
     }
 
+    /**
+     * Updates the Fruit's position based on velocity and acceleration
+     */
     update() {
         // Translate position based on Velocity
         this.position.x += this.velocity.x

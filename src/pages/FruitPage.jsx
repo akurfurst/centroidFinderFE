@@ -7,8 +7,13 @@ const TEMP_FRUIT_OPTIONS = {
     velocity: {x: 5, y: 10}
 }
 
+// In milliseconds
 const TICK_RATE = 20;
 
+/**
+ * Displays the Fruit game using a FruitCanvas
+ * @returns {JSX.Element}
+ */
 export default function FruitPage() {
     const [tick, setTick] = useState(0);
     const lastUpdate = useRef(0);

@@ -1,12 +1,15 @@
 import { useEffect, useRef } from "react";
 
+const CANVAS_WIDTH = 600;
+const CANVAS_HEIGHT = 300;
+
 /**
  * 
  * @typedef {Object} FruitCanvasProps
  * @property {Array<import('../FruitNinja/fruit').Fruit>} fruits The current fruits
  * 
  * @param {FruitCanvasProps} props 
- * @returns 
+ * @returns {JSX.Element}
  */
 export default function FruitCanvas({ fruits, tick }) {
     const canvasRef = useRef(null);
@@ -15,7 +18,9 @@ export default function FruitCanvas({ fruits, tick }) {
         const canvas = canvasRef.current;
         if (canvas == null) return;
         const context = canvas.getContext('2d');
-        context.clearRect(0,0,600,300);
+
+        // Clear the canvas
+        context.clearRect(0, 0, CANVAS_WIDTH,CANVAS_HEIGHT);
         // Render fruit here
         fruits.forEach(fruit => {
             fruit.drawToCanvas(canvas);
@@ -24,7 +29,7 @@ export default function FruitCanvas({ fruits, tick }) {
 
     return (
         <div>
-            <canvas ref={canvasRef} width="600" height="300" />
+            <canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
         </div>
     )
 }
