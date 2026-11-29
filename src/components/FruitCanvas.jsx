@@ -14,6 +14,8 @@ export default function FruitCanvas({ fruits, tick }) {
     useEffect(() => {
         const canvas = canvasRef.current;
         if (canvas == null) return;
+        const context = canvas.getContext('2d');
+        context.clearRect(0,0,600,300);
         // Render fruit here
         fruits.forEach(fruit => {
             fruit.drawToCanvas(canvas);
