@@ -26,10 +26,9 @@ export default class Fruit {
      * 
      * @param {FruitOptions} options
      */
-    constructor({position, velocity}) {
-        console.log(position);
-        this.position = position;
-        this.velocity = velocity;
+    constructor({ position: { x: pX, y: pY }, velocity: { x: vX, y: vY } }) {
+        this.position = { x: pX, y: pY};
+        this.velocity = { x: vX, y: vY };
     }
 
     /**
