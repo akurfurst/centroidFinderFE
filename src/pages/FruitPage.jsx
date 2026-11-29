@@ -24,6 +24,10 @@ export default function FruitPage() {
         setFruits(oldFruits => [newFruit, ...oldFruits]);
     }
 
+    function removeFruit(target) {
+        setFruits(oldFruits => oldFruits.filter(el => el !== target))
+    }
+
     // Updates the game every tick
     useEffect(() => {
 
@@ -32,6 +36,7 @@ export default function FruitPage() {
         // Update each fruit
         fruits.forEach(fruit => {
             fruit.update();
+            if (fruit.isOutOfBounds) removeFruit(fruit); 
         });
         lastUpdate.current = tick;
 

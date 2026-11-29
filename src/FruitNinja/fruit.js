@@ -56,5 +56,17 @@ export default class Fruit {
         // Update velocity based on acceleration (gravity)
         this.velocity.y -= TEMP_GRAVITY
     }
+
+    /**
+     * Returns whether the Fruit is under the screen and falling
+     * 
+     * @returns {boolean} True if out of bounds, False if not
+     */
+    get isOutOfBounds() {
+        const isUnderScreen = this.position.y < 0;
+        const isFalling = this.velocity.y < 0;
+
+        return isUnderScreen && isFalling;
+    }
 }
 
