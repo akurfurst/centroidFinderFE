@@ -92,6 +92,28 @@ export default class Fruit {
     }
 }
 
+// Sub fruits
+
+export class Bomb extends Fruit {
+    get isBomb() {
+        return true;
+    }
+
+    get path() {
+        const path = new Path2D();
+        path.ellipse(
+            this.position.x,
+            this.position.y,
+            35, // Width
+            35, // Height
+            0, // Rotation
+            0,
+            Math.PI * 2
+        )
+        return path;
+    }
+}
+
 export class Apple extends Fruit{
     get color() {
         return "#ff0000"
@@ -112,9 +134,9 @@ export class Apple extends Fruit{
     }
 }
 
-export class Bomb extends Fruit {
-    get isBomb() {
-        return true;
+export class Watermelon extends Fruit {
+    get color() {
+        return "#009f0b"
     }
 
     get path() {
@@ -122,8 +144,8 @@ export class Bomb extends Fruit {
         path.ellipse(
             this.position.x,
             this.position.y,
-            35, // Width
-            35, // Height
+            75, // Width
+            55, // Height
             0, // Rotation
             0,
             Math.PI * 2
