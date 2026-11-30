@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Fruit from "../FruitNinja/fruit"
 
-const TEMP_FRUIT_OPTIONS = {
-    position: {x: 50, y: 50},
-    velocity: {x: 5, y: 20}
-}
 
 // The game canvas size
 const CANVAS_WIDTH = 600;
@@ -12,6 +8,11 @@ const CANVAS_HEIGHT = 300;
 
 // In milliseconds
 const TICK_RATE = 20;
+
+const TEMP_FRUIT_OPTIONS = {
+    position: {x: 0, y: CANVAS_HEIGHT},
+    velocity: {x: 5, y: 20}
+}
 
 /**
  * Displays the Fruit game using a FruitCanvas
@@ -41,7 +42,7 @@ export default function FruitPage() {
             // If Fruit is at position
             if (context.isPointInPath(fruit.path, x, y)) {
                 // Slice the Fruit
-                console.log("Sliced!");
+                removeFruit(fruit);
             }
         });
     }
@@ -64,9 +65,19 @@ export default function FruitPage() {
 
     // Updates the game every tick
     useEffect(() => {
+        const canvas = canvasRef.current
+        if (canvas == null) return;
+        function stepPhysics() {
+            // Prevent updating on the same tick
+            if (lastUpdate.current == tick.current) return;
+            // Update each fruit
+            fruits.forEach(fruit => {
+                fruit.update();
+                if (fruit.isOutOfBounds(canvas)) removeFruit(fruit);
+            });
+            lastUpdate.current = tick;
+        }
         function render() {
-            const canvas = canvasRef.current;
-            if (canvas == null) return;
             const context = canvas.getContext('2d');
 
             // Clear the canvas
@@ -75,17 +86,6 @@ export default function FruitPage() {
             fruits.forEach(fruit => {
                 fruit.drawToCanvas(canvas);
             });
-        }
-
-        function stepPhysics() {
-            // Prevent updating on the same tick
-            if (lastUpdate.current == tick.current) return;
-            // Update each fruit
-            fruits.forEach(fruit => {
-                fruit.update();
-                if (fruit.isOutOfBounds) removeFruit(fruit);
-            });
-            lastUpdate.current = tick;
         }
 
         stepPhysics();

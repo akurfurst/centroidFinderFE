@@ -41,7 +41,7 @@ export default class Fruit {
         const path = new Path2D();
         path.rect(
             this.position.x,
-            canvas.height - this.position.y, // Flip Y (because what maniac makes the top of the canvas 0)
+            this.position.y, // what maniac makes the top of the canvas 0
             TEMP_WIDTH,
             TEMP_HEIGHT
         )
@@ -54,7 +54,7 @@ export default class Fruit {
     update() {
         // Translate position based on Velocity
         this.position.x += this.velocity.x
-        this.position.y += this.velocity.y
+        this.position.y -= this.velocity.y
 
         // Update velocity based on acceleration (gravity)
         this.velocity.y -= TEMP_GRAVITY
@@ -63,11 +63,12 @@ export default class Fruit {
     /**
      * Returns whether the Fruit is under the screen and falling
      * 
+     * @param {HTMLCanvasElement} canvas The canvas to use the bounds of
      * @returns {boolean} True if out of bounds, False if not
      */
-    get isOutOfBounds() {
-        const isUnderScreen = this.position.y < 0;
-        const isFalling = this.velocity.y < 0;
+    isOutOfBounds(canvas) {
+        const isUnderScreen = this.position.y > canvas.height;
+        const isFalling = this.velocity.y > 0;
 
         return isUnderScreen && isFalling;
     }
