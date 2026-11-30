@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Apple, Bomb, Watermelon } from "../FruitNinja/fruit"
+import { getRandom, getRandomFromRange } from "../FruitNinja/random";
 
 // Game Constants
 
@@ -20,16 +21,16 @@ const SPAWN_INTERVAL = 50;
 
 // Returns a random fruit type
 function getRandomFruit() {
-    const chosenFruit = Fruits[Math.floor(Math.random() * Fruits.length)];
+    const chosenFruit = Fruits[Math.floor(getRandom(Fruits.length))];
 
     return chosenFruit;
 }
 
 // Returns a random spawn position
 function getRandomSpawn() {
-    const spawnX = Math.floor(((Math.random() * 0.6) + 0.2) * CANVAS_WIDTH) // Only spawns within the range of 20% to 80% of the canvas
-    const spawnVX = Math.floor(Math.random() * 10) - 5
-    const spawnVY = Math.floor(Math.random() * 10) + 25
+    const spawnX = getRandomFromRange(0.2 * CANVAS_WIDTH, 0.8 * CANVAS_WIDTH);
+    const spawnVX = getRandomFromRange(-5,5);
+    const spawnVY = getRandomFromRange(25,30);
 
     return {
         position: { x: spawnX, y: CANVAS_HEIGHT },
