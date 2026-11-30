@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 
 import { getRandom, getRandomFromRange } from "../FruitNinja/random";
 import { Apple, Bomb, Watermelon } from "../FruitNinja/fruit"
@@ -52,8 +52,6 @@ function getRandomSpawn() {
 export default function FruitPage() {
     const canvasRef = useRef(null);
     
-    const nextSpawnTick = useRef(0);
-    
     const { 
         fruits, 
         addFruit, 
@@ -74,6 +72,7 @@ export default function FruitPage() {
         startGame 
     } = useGameState(clearFruits);
     
+    const nextSpawnTick = useRef(0);
     const { tick } = useGameLoop(playing, TICK_RATE, onTick);
 
     function onTick() {
@@ -81,7 +80,7 @@ export default function FruitPage() {
             spawnRandomFruit();
             nextSpawnTick.current = tick + SPAWN_INTERVAL
         }
-        
+
         updatePhysics()
         renderFruits()
 
