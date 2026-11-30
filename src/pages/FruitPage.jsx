@@ -36,6 +36,8 @@ export default function FruitPage() {
     const lastUpdate = useRef(0);
     const [fruits, setFruits] = useState([]);
     const canvasRef = useRef(null);
+    const [lives, setLives] = useState(3);
+
 
     function addFruit() {
         const spawnType = getRandomFruit();
@@ -57,6 +59,7 @@ export default function FruitPage() {
             if (context.isPointInPath(fruit.path, x, y)) {
                 if (fruit.isBomb) {
                     // Sliced a bomb!!!
+                    setLives(0);
                 } else {
                     // Slice the Fruit
                     removeFruit(fruit);
@@ -91,7 +94,10 @@ export default function FruitPage() {
             // Update each fruit
             fruits.forEach(fruit => {
                 fruit.update();
-                if (fruit.isOutOfBounds(canvas)) removeFruit(fruit);
+                if (fruit.isOutOfBounds(canvas)) {
+                    removeFruit(fruit);
+                    if (!fruit.isBomb) setLives(l => l-1);
+                }
             });
             lastUpdate.current = tick;
         }
@@ -128,6 +134,7 @@ export default function FruitPage() {
         <>
             <main>
                 <button onClick={addFruit}>Add</button>
+                <span>{lives}</span>
                 <div>
                     <canvas onClick={handleCanvasClick} className="fruit-canvas" ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
                 </div>
