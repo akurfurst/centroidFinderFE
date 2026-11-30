@@ -6,7 +6,6 @@ import { Apple, Bomb, Watermelon } from "../FruitNinja/fruit"
 import useGameLoop from "../hooks/useGameLoop";
 import useGameState from "../hooks/useGameState";
 import useGameFruits from "../hooks/useGameFruits";
-import useStep from "../hooks/useStep";
 
 // Game Constants
 
@@ -69,8 +68,7 @@ export default function FruitPage() {
         startGame 
     } = useGameState(clearFruits);
     
-    const { tick } = useGameLoop(playing, TICK_RATE);
-    useStep(tick, onTick)
+    const { tick } = useGameLoop(playing, TICK_RATE, onTick);
 
     function onTick() {
         updatePhysics()
