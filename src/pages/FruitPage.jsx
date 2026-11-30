@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Apple, Bomb, Watermelon } from "../FruitNinja/fruit"
 import { getRandom, getRandomFromRange } from "../FruitNinja/random";
 import useGameLoop from "../hooks/useGameLoop";
+import useGameState from "../hooks/useGameState";
 
 // Game Constants
 
@@ -52,23 +53,14 @@ export default function FruitPage() {
     const lastUpdate = useRef(0);
     const nextSpawnTick = useRef(0);
 
-    const [lives, setLives] = useState(3);
-    const [playing, setPlaying] = useState(false);
+    const { 
+        lives, 
+        playing, 
+        loseLife, 
+        startGame 
+    } = useGameState(setFruits);
 
     const { tick } = useGameLoop(playing, TICK_RATE);
-
-
-    // Removes player lives, ending the game if none remain
-    function loseLife(amount) {
-        setLives(l => {
-            const newAmount = l - amount
-            if (newAmount <= 0) {
-                setPlaying(false)
-                setFruits([])
-            }
-            return newAmount
-        })
-    }
 
     // Adds a new random fruit to the game
     function addFruit() {
@@ -100,11 +92,6 @@ export default function FruitPage() {
                 }
             }
         });
-    }
-    // Starts the Game
-    function startGame() {
-        setLives(3);
-        setPlaying(true);
     }
     
     // Input Handler(s)
@@ -159,7 +146,7 @@ export default function FruitPage() {
 
         // Shouldn't abort
         return;
-    }, [fruits, tick])
+    }, [fruits, tick, loseLife])
 
     // Wave spawns bound to tick
     useEffect(() => {
