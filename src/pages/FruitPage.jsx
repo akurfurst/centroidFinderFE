@@ -61,6 +61,12 @@ export default function FruitPage() {
         clearFruits
     } = useGameFruits();
     
+    function spawnRandomFruit() {
+        const spawnType = getRandomFruit();
+        const spawnPosition = getRandomSpawn();
+        addFruit(spawnType, spawnPosition);
+    }
+
     const { 
         lives, 
         playing, 
@@ -71,8 +77,14 @@ export default function FruitPage() {
     const { tick } = useGameLoop(playing, TICK_RATE, onTick);
 
     function onTick() {
+        if (nextSpawnTick.current <= tick) {
+            spawnRandomFruit();
+            nextSpawnTick.current = tick + SPAWN_INTERVAL
+        }
+        
         updatePhysics()
         renderFruits()
+
     }
 
     function updatePhysics() {
@@ -133,20 +145,6 @@ export default function FruitPage() {
         console.log("Clicked on: " + x, y)
         slicePosition(x, y)
     }
-
-    // Wave spawns bound to tick
-    useEffect(() => {
-        function spawnRandomFruit() {
-            const spawnType = getRandomFruit();
-            const spawnPosition = getRandomSpawn();
-            addFruit(spawnType, spawnPosition);
-        }
-
-        if (nextSpawnTick.current <= tick) {
-            spawnRandomFruit();
-            nextSpawnTick.current = tick + SPAWN_INTERVAL
-        }
-    }, [tick, addFruit])
 
     return (
         <>
