@@ -37,10 +37,11 @@ function getRandomSpawn() {
 export default function FruitPage() {
     const [tick, setTick] = useState(0);
     const lastUpdate = useRef(0);
+    const nextSpawnTick = useRef(0);
     const [fruits, setFruits] = useState([]);
     const canvasRef = useRef(null);
     const [lives, setLives] = useState(3);
-
+    const [playing, setPlaying] = useState(true);
 
     function addFruit() {
         const spawnType = getRandomFruit();
@@ -124,6 +125,7 @@ export default function FruitPage() {
 
     // Create tick-interval
     useEffect(() => {
+        if (!playing) return;
         const tickInterval = setInterval(() => {
             setTick((old) => {
                 if (lastUpdate.current != old) console.warn("Did not render previous tick"); 
@@ -131,7 +133,15 @@ export default function FruitPage() {
             });
         }, 1000/TICK_RATE)
         return () => clearInterval(tickInterval);
-    }, []);
+    }, [playing]);
+
+    // Create wave-interval
+    useEffect(() => {
+        if (nextSpawnTick.current <= tick) {
+            addFruit();
+            nextSpawnTick.current = tick + SPAWN_INTERVAL
+        }
+    }, [tick])
 
     return (
         <>
