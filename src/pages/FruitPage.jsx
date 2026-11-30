@@ -164,10 +164,9 @@ export default function FruitPage() {
             <main>
                 <h1>Fruit</h1>
                 {!playing && <div>
-                    {lives <= 0 && <p>You Lost!</p> }
+                    {lives <= 0 && <p>You Lost!</p>}
                     <button onClick={startGame}>Start</button>
-                </div>    
-                }
+                </div>}
                 {playing && <div>
                     <button onClick={addFruit}>Add</button>
                     <span>{lives}</span>
