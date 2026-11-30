@@ -168,7 +168,6 @@ export default function FruitPage() {
                     <button onClick={startGame}>Start</button>
                 </div>}
                 {playing && <div>
-                    <button onClick={addFruit}>Add</button>
                     <span>{lives}</span>
                     <div>
                         <canvas onClick={handleCanvasClick} className="fruit-canvas" ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
