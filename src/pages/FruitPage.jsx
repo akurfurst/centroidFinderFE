@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Apple, Bomb, Watermelon } from "../FruitNinja/fruit"
 
+// Game Constants
+
+// The fruits that can be spawned
 const Fruits = [Apple, Bomb, Watermelon]
 
 // The game canvas size
@@ -13,14 +16,18 @@ const TICK_RATE = 50;
 // Ticks between spawns
 const SPAWN_INTERVAL = 50;
 
+// Randomization Methods
+
+// Returns a random fruit type
 function getRandomFruit() {
     const chosenFruit = Fruits[Math.floor(Math.random() * Fruits.length)];
 
     return chosenFruit;
 }
 
+// Returns a random spawn position
 function getRandomSpawn() {
-    const spawnX = Math.floor(((Math.random() * 0.6) + 0.2) * CANVAS_WIDTH)
+    const spawnX = Math.floor(((Math.random() * 0.6) + 0.2) * CANVAS_WIDTH) // Only spawns within the range of 20% to 80% of the canvas
     const spawnVX = Math.floor(Math.random() * 10) - 5
     const spawnVY = Math.floor(Math.random() * 10) + 25
 
@@ -29,6 +36,8 @@ function getRandomSpawn() {
         velocity: { x: spawnVX, y: spawnVY }
     }
 }
+
+// Component
 
 /**
  * Displays the Fruit game
@@ -43,6 +52,7 @@ export default function FruitPage() {
     const [lives, setLives] = useState(3);
     const [playing, setPlaying] = useState(false);
 
+    // Removes player lives, ending the game if none remain
     function loseLife(amount) {
         setLives(l => {
             const newAmount = l - amount
@@ -54,6 +64,7 @@ export default function FruitPage() {
         })
     }
 
+    // Adds a new random fruit to the game
     function addFruit() {
         const spawnType = getRandomFruit();
         const spawnPosition = getRandomSpawn();
@@ -61,10 +72,12 @@ export default function FruitPage() {
         setFruits(oldFruits => [newFruit, ...oldFruits]);
     }
 
+    // Removes fruit from game
     function removeFruit(target) {
         setFruits(oldFruits => oldFruits.filter(el => el !== target))
     }
 
+    // "Slices" the coordinate point, removing fruit overlapping the point
     function slicePosition(x, y) {
         const canvas = canvasRef.current;
         if (canvas == null) return;
@@ -82,7 +95,13 @@ export default function FruitPage() {
             }
         });
     }
-
+    // Starts the Game
+    function startGame() {
+        setLives(3);
+        setPlaying(true);
+    }
+    
+    // Input Handler(s)
     function handleCanvasClick(event) {
         const canvas = canvasRef.current;
 
@@ -99,15 +118,11 @@ export default function FruitPage() {
         slicePosition(x, y)
     }
 
-    function startGame() {
-        setLives(3);
-        setPlaying(true);
-    }
-
     // Updates the game every tick
     useEffect(() => {
         const canvas = canvasRef.current
         if (canvas == null) return;
+        // Compute new fruit positions due to physics
         function stepPhysics() {
             // Prevent updating on the same tick
             if (lastUpdate.current == tick) return;
@@ -121,6 +136,7 @@ export default function FruitPage() {
             });
             lastUpdate.current = tick;
         }
+        // Draw fruit to the canvas
         function render() {
             const context = canvas.getContext('2d');
 
@@ -135,7 +151,7 @@ export default function FruitPage() {
         stepPhysics();
         render();
 
-        // Unclear where to abort
+        // Shouldn't abort
         return;
     }, [fruits, tick])
 
@@ -144,14 +160,14 @@ export default function FruitPage() {
         if (!playing) return;
         const tickInterval = setInterval(() => {
             setTick((old) => {
-                if (lastUpdate.current != old) console.warn("Did not render previous tick");
+                if (lastUpdate.current != old) console.warn("Did not render previous tick"); // I haven't had this run in testing, is it ever possible?
                 return old + 1
             });
         }, 1000 / TICK_RATE)
         return () => clearInterval(tickInterval);
     }, [playing]);
 
-    // Create wave-interval
+    // Wave spawns bound to tick
     useEffect(() => {
         if (nextSpawnTick.current <= tick) {
             addFruit();
