@@ -7,8 +7,11 @@ const Fruits = [Apple, Bomb, Watermelon]
 const CANVAS_WIDTH = 1200;
 const CANVAS_HEIGHT = 600;
 
-// In milliseconds
-const TICK_RATE = 20;
+// Ticks per second
+const TICK_RATE = 50;
+
+// Ticks between spawns
+const SPAWN_INTERVAL = 50;
 
 function getRandomFruit() {
     const chosenFruit = Fruits[Math.floor(Math.random() * Fruits.length)];
@@ -126,7 +129,7 @@ export default function FruitPage() {
                 if (lastUpdate.current != old) console.warn("Did not render previous tick"); 
                 return old+1
             });
-        }, TICK_RATE)
+        }, 1000/TICK_RATE)
         return () => clearInterval(tickInterval);
     }, []);
 
