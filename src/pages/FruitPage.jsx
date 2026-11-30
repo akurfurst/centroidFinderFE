@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Apple, Bomb, Watermelon } from "../FruitNinja/fruit"
 import { getRandom, getRandomFromRange } from "../FruitNinja/random";
+import useGameLoop from "../hooks/useGameLoop";
 
 // Game Constants
 
@@ -45,13 +46,17 @@ function getRandomSpawn() {
  * @returns {JSX.Element}
  */
 export default function FruitPage() {
-    const [tick, setTick] = useState(0);
-    const lastUpdate = useRef(0);
-    const nextSpawnTick = useRef(0);
     const [fruits, setFruits] = useState([]);
     const canvasRef = useRef(null);
+    
+    const lastUpdate = useRef(0);
+    const nextSpawnTick = useRef(0);
+
     const [lives, setLives] = useState(3);
     const [playing, setPlaying] = useState(false);
+
+    const { tick } = useGameLoop(playing, TICK_RATE);
+
 
     // Removes player lives, ending the game if none remain
     function loseLife(amount) {
@@ -155,18 +160,6 @@ export default function FruitPage() {
         // Shouldn't abort
         return;
     }, [fruits, tick])
-
-    // Create tick-interval
-    useEffect(() => {
-        if (!playing) return;
-        const tickInterval = setInterval(() => {
-            setTick((old) => {
-                if (lastUpdate.current != old) console.warn("Did not render previous tick"); // I haven't had this run in testing, is it ever possible?
-                return old + 1
-            });
-        }, 1000 / TICK_RATE)
-        return () => clearInterval(tickInterval);
-    }, [playing]);
 
     // Wave spawns bound to tick
     useEffect(() => {
