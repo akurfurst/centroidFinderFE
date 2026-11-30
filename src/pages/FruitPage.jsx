@@ -3,7 +3,7 @@ import Fruit from "../FruitNinja/fruit"
 
 const TEMP_FRUIT_OPTIONS = {
     position: {x: 50, y: 50},
-    velocity: {x: 0, y: 5}
+    velocity: {x: 5, y: 20}
 }
 
 // The game canvas size
@@ -44,6 +44,22 @@ export default function FruitPage() {
                 console.log("Sliced!");
             }
         });
+    }
+
+    function handleCanvasClick(event) {
+        const canvas = canvasRef.current;
+
+        // Scale multiplier
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+
+        // Account for margins
+        const x = (event.clientX - rect.left) * scaleX;
+        const y = (event.clientY - rect.top) * scaleY;
+
+        console.log("Clicked on: " + x, y)
+        slicePosition(x, y)
     }
 
     // Updates the game every tick
@@ -94,7 +110,7 @@ export default function FruitPage() {
         <>
             <button onClick={addFruit}>Add</button>
             <div>
-                <canvas ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
+                <canvas onClick={handleCanvasClick} className="fruit-canvas" ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
             </div>
         </>
     )
