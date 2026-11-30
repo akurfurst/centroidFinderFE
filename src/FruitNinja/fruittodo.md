@@ -2,6 +2,8 @@
 These are just the requirements to get the fruit portion of this done. 
 
 ## Necessary
+- Make it presentable
+
 - Fruit types
     - Different shapes
     - Fail Fruit (bombs)

@@ -108,10 +108,12 @@ export default function FruitPage() {
 
     return (
         <>
-            <button onClick={addFruit}>Add</button>
-            <div>
-                <canvas onClick={handleCanvasClick} className="fruit-canvas" ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
-            </div>
+            <main>
+                <button onClick={addFruit}>Add</button>
+                <div>
+                    <canvas onClick={handleCanvasClick} className="fruit-canvas" ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
+                </div>
+            </main>
         </>
     )
 
