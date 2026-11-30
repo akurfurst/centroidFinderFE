@@ -37,15 +37,8 @@ export default class Fruit {
      */
     drawToCanvas(canvas) {
         const context = canvas.getContext('2d');
-        // Define Fruit's shape and draw it to canvas
-        const path = new Path2D();
-        path.rect(
-            this.position.x,
-            this.position.y, // what maniac makes the top of the canvas 0
-            TEMP_WIDTH,
-            TEMP_HEIGHT
-        )
-        context.fill(path);
+        // Draw fruit's shape
+        context.fill(this.path);
     }
 
     /**
@@ -72,8 +65,6 @@ export default class Fruit {
 
         return isUnderScreen && isFalling;
     }
-
-
     
     /**
      * Returns a path representing this Fruit
@@ -92,3 +83,18 @@ export default class Fruit {
     }
 }
 
+export class Apple extends Fruit{
+    get path() {
+        const path = new Path2D();
+        path.ellipse(
+            this.position.x,
+            this.position.y,
+            40, // Width
+            35, // Height
+            0, // Rotation
+            0, 
+            Math.PI*2
+        )
+        return path;
+    }
+}
