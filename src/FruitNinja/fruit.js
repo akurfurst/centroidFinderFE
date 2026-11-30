@@ -38,6 +38,7 @@ export default class Fruit {
     drawToCanvas(canvas) {
         const context = canvas.getContext('2d');
         // Draw fruit's shape
+        context.fillStyle = this.color;
         context.fill(this.path);
     }
 
@@ -81,9 +82,21 @@ export default class Fruit {
         )
         return path;
     }
+
+    get color() {
+        return "#000000"
+    }
+
+    get isBomb() {
+        return false;
+    }
 }
 
 export class Apple extends Fruit{
+    get color() {
+        return "#ff0000"
+    }
+
     get path() {
         const path = new Path2D();
         path.ellipse(
@@ -94,6 +107,26 @@ export class Apple extends Fruit{
             0, // Rotation
             0, 
             Math.PI*2
+        )
+        return path;
+    }
+}
+
+export class Bomb extends Fruit {
+    get isBomb() {
+        return true;
+    }
+
+    get path() {
+        const path = new Path2D();
+        path.ellipse(
+            this.position.x,
+            this.position.y,
+            35, // Width
+            35, // Height
+            0, // Rotation
+            0,
+            Math.PI * 2
         )
         return path;
     }
