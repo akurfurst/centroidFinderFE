@@ -3,7 +3,7 @@ import Fruit from "../FruitNinja/fruit"
 
 const TEMP_FRUIT_OPTIONS = {
     position: {x: 50, y: 50},
-    velocity: {x: 5, y: 10}
+    velocity: {x: 0, y: 5}
 }
 
 // The game canvas size
@@ -33,10 +33,17 @@ export default function FruitPage() {
     }
 
     //TODO
-    function slicePosition({x, y}) {
-        // If Fruit is at position
-        // Slice the Fruit
-
+    function slicePosition(x, y) {
+        const canvas = canvasRef.current;
+        if (canvas == null) return;
+        const context = canvas.getContext('2d');
+        fruits.forEach(fruit => {
+            // If Fruit is at position
+            if (context.isPointInPath(fruit.path, x, y)) {
+                // Slice the Fruit
+                console.log("Sliced!");
+            }
+        });
     }
 
     // Updates the game every tick

@@ -72,12 +72,22 @@ export default class Fruit {
         return isUnderScreen && isFalling;
     }
 
+
+    
     /**
-     * Returns whether the Fruit overlaps the given point
+     * Returns a path representing this Fruit
+     * 
+     * @returns {Path2D} A path representing this Fruit
      */
-    // TODO
-    overlapsPosition(point) {
-        return false;
+    get path() {
+        const path = new Path2D();
+        path.rect(
+            this.position.x,
+            this.position.y,
+            TEMP_WIDTH,
+            TEMP_HEIGHT
+        )
+        return path;
     }
 }
 
