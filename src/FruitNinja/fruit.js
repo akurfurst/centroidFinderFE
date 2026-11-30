@@ -62,7 +62,7 @@ export default class Fruit {
      */
     isOutOfBounds(canvas) {
         const isUnderScreen = this.position.y > canvas.height;
-        const isFalling = this.velocity.y > 0;
+        const isFalling = this.velocity.y < 0;
 
         return isUnderScreen && isFalling;
     }
