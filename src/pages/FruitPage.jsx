@@ -10,15 +10,21 @@ const CANVAS_HEIGHT = 600;
 // In milliseconds
 const TICK_RATE = 20;
 
-const TEMP_FRUIT_OPTIONS = {
-    position: {x: 0, y: CANVAS_HEIGHT},
-    velocity: {x: 5, y: 20}
-}
-
 function getRandomFruit() {
     const chosenFruit = Fruits[Math.floor(Math.random() * Fruits.length)];
 
     return chosenFruit;
+}
+
+function getRandomSpawn() {
+    const spawnX = Math.floor(((Math.random() * 0.6 ) + 0.2 ) * CANVAS_WIDTH)
+    const spawnVX = Math.floor(Math.random() * 10 ) - 5
+    const spawnVY = Math.floor(Math.random() * 10 ) + 25
+
+    return { 
+        position: { x: spawnX, y: CANVAS_HEIGHT },
+        velocity: {x: spawnVX, y: spawnVY }
+    }
 }
 
 /**
@@ -32,8 +38,9 @@ export default function FruitPage() {
     const canvasRef = useRef(null);
 
     function addFruit() {
-        const newFruitType = getRandomFruit();
-        const newFruit = new newFruitType(TEMP_FRUIT_OPTIONS);
+        const spawnType = getRandomFruit();
+        const spawnPosition = getRandomSpawn();
+        const newFruit = new spawnType(spawnPosition);
         setFruits(oldFruits => [newFruit, ...oldFruits]);
     }
 
