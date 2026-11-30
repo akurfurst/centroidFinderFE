@@ -69,6 +69,7 @@ export default function FruitPage() {
     const nextSpawnTick = useRef(0);
     const { tick } = useGameLoop(playing, TICK_RATE, onTick);
 
+    // Runs every tick
     function onTick() {
         if (nextSpawnTick.current <= tick) {
             spawnRandomFruit();
@@ -80,6 +81,7 @@ export default function FruitPage() {
 
     }
 
+    // Steps all fruits physics
     function updatePhysics() {
         const oobFruits = [];
         fruits.forEach(fruit => {
@@ -92,6 +94,7 @@ export default function FruitPage() {
         if (oobFruits.length > 0) removeFruits(oobFruits);
     }
 
+    // Renders all fruit to the canvas
     function renderFruits() {
         const canvas = canvasRef.current
         if (canvas == null) return;
@@ -105,6 +108,7 @@ export default function FruitPage() {
         });
     }
 
+    // Spawns a random fruit
     function spawnRandomFruit() {
         const spawnType = getRandomFruit();
         const spawnPosition = getRandomSpawn();
@@ -124,7 +128,6 @@ export default function FruitPage() {
                 if (fruit.isBomb) {
                     // Sliced a bomb!!!
                     loseLife(999)
-                    return;
                 } else {
                     // Slice the Fruit
                     slicedFruits.push(fruit);

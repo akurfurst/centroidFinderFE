@@ -7,8 +7,8 @@ export default function useGameLoop(playing, tickRate, onTick) {
     useEffect(() => {
         if (!playing) return;
         const tickInterval = setInterval(() => {
-            setTick((old) => old + 1);
-            onTick()
+            setTick(old => old + 1);
+            onTick() 
         }, 1000 / tickRate)
         return () => clearInterval(tickInterval);
     }, [playing, tickRate, onTick]);
