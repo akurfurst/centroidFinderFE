@@ -90,7 +90,7 @@ export default function FruitPage() {
         if (canvas == null) return;
         function stepPhysics() {
             // Prevent updating on the same tick
-            if (lastUpdate.current == tick.current) return;
+            if (lastUpdate.current == tick) return;
             // Update each fruit
             fruits.forEach(fruit => {
                 fruit.update();
