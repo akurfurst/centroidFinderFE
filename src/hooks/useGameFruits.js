@@ -15,10 +15,15 @@ export default function useGameFruits() {
         setFruits(oldFruits => oldFruits.filter(el => el !== target))
     }
 
+    // Removes an array of fruit from game
+    function removeFruits(array) {
+        setFruits(oldFruits => oldFruits.filter(el => !array.includes(el)))
+    }
+
     // Removes every fruit
     function clearFruits() {
         setFruits([]);
     }
 
-    return { fruits, addFruit, removeFruit, clearFruits }
+    return { fruits, addFruit, removeFruit, removeFruits, clearFruits }
 }

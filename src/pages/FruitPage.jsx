@@ -55,15 +55,9 @@ export default function FruitPage() {
     const { 
         fruits, 
         addFruit, 
-        removeFruit,
+        removeFruits,
         clearFruits
     } = useGameFruits();
-    
-    function spawnRandomFruit() {
-        const spawnType = getRandomFruit();
-        const spawnPosition = getRandomSpawn();
-        addFruit(spawnType, spawnPosition);
-    }
 
     const { 
         lives, 
@@ -87,13 +81,15 @@ export default function FruitPage() {
     }
 
     function updatePhysics() {
+        const oobFruits = [];
         fruits.forEach(fruit => {
             fruit.update();
             if (fruit.isOutOfBounds(canvasRef.current)) {
-                removeFruit(fruit);
                 if (!fruit.isBomb) loseLife(1);
+                oobFruits.push(fruit);
             }
         });
+        if (oobFruits.length > 0) removeFruits(oobFruits);
     }
 
     function renderFruits() {
@@ -109,23 +105,33 @@ export default function FruitPage() {
         });
     }
 
+    function spawnRandomFruit() {
+        const spawnType = getRandomFruit();
+        const spawnPosition = getRandomSpawn();
+        addFruit(spawnType, spawnPosition);
+    }
+
     // "Slices" the coordinate point, removing fruit overlapping the point
     function slicePosition(x, y) {
         const canvas = canvasRef.current;
         if (canvas == null) return;
         const context = canvas.getContext('2d');
+
+        const slicedFruits = [];
         fruits.forEach(fruit => {
             // If Fruit is at position
             if (context.isPointInPath(fruit.path, x, y)) {
                 if (fruit.isBomb) {
                     // Sliced a bomb!!!
                     loseLife(999)
+                    return;
                 } else {
                     // Slice the Fruit
-                    removeFruit(fruit);
+                    slicedFruits.push(fruit);
                 }
             }
         });
+        if (slicedFruits.length > 0) removeFruits(slicedFruits);
     }
     
     // Input Handler(s)
