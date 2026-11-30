@@ -20,13 +20,13 @@ function getRandomFruit() {
 }
 
 function getRandomSpawn() {
-    const spawnX = Math.floor(((Math.random() * 0.6 ) + 0.2 ) * CANVAS_WIDTH)
-    const spawnVX = Math.floor(Math.random() * 10 ) - 5
-    const spawnVY = Math.floor(Math.random() * 10 ) + 25
+    const spawnX = Math.floor(((Math.random() * 0.6) + 0.2) * CANVAS_WIDTH)
+    const spawnVX = Math.floor(Math.random() * 10) - 5
+    const spawnVY = Math.floor(Math.random() * 10) + 25
 
-    return { 
+    return {
         position: { x: spawnX, y: CANVAS_HEIGHT },
-        velocity: {x: spawnVX, y: spawnVY }
+        velocity: { x: spawnVX, y: spawnVY }
     }
 }
 
@@ -41,7 +41,18 @@ export default function FruitPage() {
     const [fruits, setFruits] = useState([]);
     const canvasRef = useRef(null);
     const [lives, setLives] = useState(3);
-    const [playing, setPlaying] = useState(true);
+    const [playing, setPlaying] = useState(false);
+
+    function loseLife(amount) {
+        setLives(l => {
+            const newAmount = l - amount
+            if (newAmount <= 0) {
+                setPlaying(false)
+                setFruits([])
+            }
+            return newAmount
+        })
+    }
 
     function addFruit() {
         const spawnType = getRandomFruit();
@@ -63,7 +74,7 @@ export default function FruitPage() {
             if (context.isPointInPath(fruit.path, x, y)) {
                 if (fruit.isBomb) {
                     // Sliced a bomb!!!
-                    setLives(0);
+                    loseLife(999)
                 } else {
                     // Slice the Fruit
                     removeFruit(fruit);
@@ -88,6 +99,11 @@ export default function FruitPage() {
         slicePosition(x, y)
     }
 
+    function startGame() {
+        setLives(3);
+        setPlaying(true);
+    }
+
     // Updates the game every tick
     useEffect(() => {
         const canvas = canvasRef.current
@@ -100,7 +116,7 @@ export default function FruitPage() {
                 fruit.update();
                 if (fruit.isOutOfBounds(canvas)) {
                     removeFruit(fruit);
-                    if (!fruit.isBomb) setLives(l => l-1);
+                    if (!fruit.isBomb) loseLife(1);
                 }
             });
             lastUpdate.current = tick;
@@ -128,10 +144,10 @@ export default function FruitPage() {
         if (!playing) return;
         const tickInterval = setInterval(() => {
             setTick((old) => {
-                if (lastUpdate.current != old) console.warn("Did not render previous tick"); 
-                return old+1
+                if (lastUpdate.current != old) console.warn("Did not render previous tick");
+                return old + 1
             });
-        }, 1000/TICK_RATE)
+        }, 1000 / TICK_RATE)
         return () => clearInterval(tickInterval);
     }, [playing]);
 
@@ -146,11 +162,18 @@ export default function FruitPage() {
     return (
         <>
             <main>
-                <button onClick={addFruit}>Add</button>
-                <span>{lives}</span>
-                <div>
-                    <canvas onClick={handleCanvasClick} className="fruit-canvas" ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
-                </div>
+                {!playing && <div>
+                    {lives <= 0 && <p>You Lost!</p> }
+                    <button onClick={startGame}>Start</button>
+                </div>    
+                }
+                {playing && <div>
+                    <button onClick={addFruit}>Add</button>
+                    <span>{lives}</span>
+                    <div>
+                        <canvas onClick={handleCanvasClick} className="fruit-canvas" ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
+                    </div>
+                </div>}
             </main>
         </>
     )
