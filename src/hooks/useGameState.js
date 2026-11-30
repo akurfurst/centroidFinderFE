@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 
-export default function(setFruits) {
+export default function(clearFruits) {
     const [lives, setLives] = useState(3);
     const [playing, setPlaying] = useState(false);
 
@@ -11,7 +11,7 @@ export default function(setFruits) {
             const newAmount = l - amount
             if (newAmount <= 0) {
                 setPlaying(false)
-                setFruits([])
+                clearFruits([])
             }
             return newAmount
         })

@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState } from "react";
-import { Apple, Bomb, Watermelon } from "../FruitNinja/fruit"
+import { useEffect, useRef } from "react";
+
 import { getRandom, getRandomFromRange } from "../FruitNinja/random";
+import { Apple, Bomb, Watermelon } from "../FruitNinja/fruit"
+
 import useGameLoop from "../hooks/useGameLoop";
 import useGameState from "../hooks/useGameState";
+import useGameFruits from "../hooks/useGameFruits";
 
 // Game Constants
 
@@ -31,8 +34,8 @@ function getRandomFruit() {
 // Returns a random spawn position
 function getRandomSpawn() {
     const spawnX = getRandomFromRange(0.2 * CANVAS_WIDTH, 0.8 * CANVAS_WIDTH);
-    const spawnVX = getRandomFromRange(-5,5);
-    const spawnVY = getRandomFromRange(25,30);
+    const spawnVX = getRandomFromRange(-5, 5);
+    const spawnVY = getRandomFromRange(25, 30);
 
     return {
         position: { x: spawnX, y: CANVAS_HEIGHT },
@@ -47,33 +50,26 @@ function getRandomSpawn() {
  * @returns {JSX.Element}
  */
 export default function FruitPage() {
-    const [fruits, setFruits] = useState([]);
     const canvasRef = useRef(null);
     
     const lastUpdate = useRef(0);
     const nextSpawnTick = useRef(0);
 
     const { 
+        fruits, 
+        addFruit, 
+        removeFruit,
+        clearFruits
+    } = useGameFruits();
+
+    const { 
         lives, 
         playing, 
         loseLife, 
         startGame 
-    } = useGameState(setFruits);
+    } = useGameState(clearFruits);
 
     const { tick } = useGameLoop(playing, TICK_RATE);
-
-    // Adds a new random fruit to the game
-    function addFruit() {
-        const spawnType = getRandomFruit();
-        const spawnPosition = getRandomSpawn();
-        const newFruit = new spawnType(spawnPosition);
-        setFruits(oldFruits => [newFruit, ...oldFruits]);
-    }
-
-    // Removes fruit from game
-    function removeFruit(target) {
-        setFruits(oldFruits => oldFruits.filter(el => el !== target))
-    }
 
     // "Slices" the coordinate point, removing fruit overlapping the point
     function slicePosition(x, y) {
@@ -146,15 +142,21 @@ export default function FruitPage() {
 
         // Shouldn't abort
         return;
-    }, [fruits, tick, loseLife])
+    }, [fruits, tick, loseLife, removeFruit])
 
     // Wave spawns bound to tick
     useEffect(() => {
+        function spawnRandomFruit() {
+            const spawnType = getRandomFruit();
+            const spawnPosition = getRandomSpawn();
+            addFruit(spawnType, spawnPosition);
+        }
+
         if (nextSpawnTick.current <= tick) {
-            addFruit();
+            spawnRandomFruit();
             nextSpawnTick.current = tick + SPAWN_INTERVAL
         }
-    }, [tick])
+    }, [tick, addFruit])
 
     return (
         <>
