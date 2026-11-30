@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import Fruit from "../FruitNinja/fruit"
+import { Apple, Bomb, Watermelon } from "../FruitNinja/fruit"
 
+const Fruits = [Apple, Bomb, Watermelon]
 
 // The game canvas size
-const CANVAS_WIDTH = 600;
-const CANVAS_HEIGHT = 300;
+const CANVAS_WIDTH = 1200;
+const CANVAS_HEIGHT = 600;
 
 // In milliseconds
 const TICK_RATE = 20;
@@ -12,6 +13,12 @@ const TICK_RATE = 20;
 const TEMP_FRUIT_OPTIONS = {
     position: {x: 0, y: CANVAS_HEIGHT},
     velocity: {x: 5, y: 20}
+}
+
+function getRandomFruit() {
+    const chosenFruit = Fruits[Math.floor(Math.random() * Fruits.length)];
+
+    return chosenFruit;
 }
 
 /**
@@ -25,7 +32,8 @@ export default function FruitPage() {
     const canvasRef = useRef(null);
 
     function addFruit() {
-        const newFruit = new Fruit(TEMP_FRUIT_OPTIONS);
+        const newFruitType = getRandomFruit();
+        const newFruit = new newFruitType(TEMP_FRUIT_OPTIONS);
         setFruits(oldFruits => [newFruit, ...oldFruits]);
     }
 
@@ -33,7 +41,6 @@ export default function FruitPage() {
         setFruits(oldFruits => oldFruits.filter(el => el !== target))
     }
 
-    //TODO
     function slicePosition(x, y) {
         const canvas = canvasRef.current;
         if (canvas == null) return;
@@ -41,8 +48,12 @@ export default function FruitPage() {
         fruits.forEach(fruit => {
             // If Fruit is at position
             if (context.isPointInPath(fruit.path, x, y)) {
-                // Slice the Fruit
-                removeFruit(fruit);
+                if (fruit.isBomb) {
+                    // Sliced a bomb!!!
+                } else {
+                    // Slice the Fruit
+                    removeFruit(fruit);
+                }
             }
         });
     }
