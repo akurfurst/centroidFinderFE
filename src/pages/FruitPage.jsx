@@ -28,7 +28,7 @@ function getRandomSpawn() {
 }
 
 /**
- * Displays the Fruit game using a FruitCanvas
+ * Displays the Fruit game
  * @returns {JSX.Element}
  */
 export default function FruitPage() {
