@@ -6,6 +6,7 @@ import { Apple, Bomb, Watermelon } from "../FruitNinja/fruit"
 import useGameLoop from "../hooks/useGameLoop";
 import useGameState from "../hooks/useGameState";
 import useGameFruits from "../hooks/useGameFruits";
+import useStep from "../hooks/useStep";
 
 // Game Constants
 
@@ -52,24 +53,52 @@ function getRandomSpawn() {
 export default function FruitPage() {
     const canvasRef = useRef(null);
     
-    const lastUpdate = useRef(0);
     const nextSpawnTick = useRef(0);
-
+    
     const { 
         fruits, 
         addFruit, 
         removeFruit,
         clearFruits
     } = useGameFruits();
-
+    
     const { 
         lives, 
         playing, 
         loseLife, 
         startGame 
     } = useGameState(clearFruits);
-
+    
     const { tick } = useGameLoop(playing, TICK_RATE);
+    useStep(tick, onTick)
+
+    function onTick() {
+        updatePhysics()
+        renderFruits()
+    }
+
+    function updatePhysics() {
+        fruits.forEach(fruit => {
+            fruit.update();
+            if (fruit.isOutOfBounds(canvasRef.current)) {
+                removeFruit(fruit);
+                if (!fruit.isBomb) loseLife(1);
+            }
+        });
+    }
+
+    function renderFruits() {
+        const canvas = canvasRef.current
+        if (canvas == null) return;
+        const context = canvas.getContext('2d');
+
+        // Clear the canvas
+        context.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+        // Render fruit
+        fruits.forEach(fruit => {
+             fruit.drawToCanvas(canvas);
+        });
+    }
 
     // "Slices" the coordinate point, removing fruit overlapping the point
     function slicePosition(x, y) {
@@ -106,43 +135,6 @@ export default function FruitPage() {
         console.log("Clicked on: " + x, y)
         slicePosition(x, y)
     }
-
-    // Updates the game every tick
-    useEffect(() => {
-        const canvas = canvasRef.current
-        if (canvas == null) return;
-        // Compute new fruit positions due to physics
-        function stepPhysics() {
-            // Prevent updating on the same tick
-            if (lastUpdate.current == tick) return;
-            // Update each fruit
-            fruits.forEach(fruit => {
-                fruit.update();
-                if (fruit.isOutOfBounds(canvas)) {
-                    removeFruit(fruit);
-                    if (!fruit.isBomb) loseLife(1);
-                }
-            });
-            lastUpdate.current = tick;
-        }
-        // Draw fruit to the canvas
-        function render() {
-            const context = canvas.getContext('2d');
-
-            // Clear the canvas
-            context.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-            // Render fruit
-            fruits.forEach(fruit => {
-                fruit.drawToCanvas(canvas);
-            });
-        }
-
-        stepPhysics();
-        render();
-
-        // Shouldn't abort
-        return;
-    }, [fruits, tick, loseLife, removeFruit])
 
     // Wave spawns bound to tick
     useEffect(() => {
