@@ -107,8 +107,8 @@ export default function FruitPage() {
 
         // Scale multiplier
         const rect = canvas.getBoundingClientRect();
-        const scaleX = canvas.width / rect.width;
-        const scaleY = canvas.height / rect.height;
+        const scaleX = CANVAS_WIDTH / rect.width;
+        const scaleY = CANVAS_HEIGHT / rect.height;
 
         // Account for margins
         const x = (event.clientX - rect.left) * scaleX;
