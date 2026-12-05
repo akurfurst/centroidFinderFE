@@ -1,7 +1,6 @@
+import { toBlob } from "html-to-image";
 
 // Unwritten
-export function getImageOfGame() {
-    console.warn("Function getImageOfGame is unwritten!");
-
-    return null;
+export async function getImageOfGame(element) {
+    return await toBlob(element);
 }

@@ -13,11 +13,10 @@ const THINK_RATE = 5;
 const CHECK_RATE = 4;
 
 async function processFrame(image) {
-    console.log(image);
     // Post to start frame processing
     const jobId = await fetch("/fruits/process", {
         method: "POST",
-        body: JSON.stringify({ image: "I'm supposed to be an image!" }),
+        body: JSON.stringify({ image }),
         headers: { "Content-Type": "application/json" }
     })
         .then(res => res.json())
@@ -30,21 +29,21 @@ async function processFrame(image) {
 
 async function getResult(jobId) {
     return new Promise((resolve, reject) => {
-        const interval = setInterval(async () => {
+        const interval = setTimeout(async () => {
             const data = await fetch(`/fruits/status/${jobId}`, {
                 method: "GET"
             })
-            .then(res => res.ok ? res.json() : null)
+            .then(res => res.ok ? res.json() : { status: undefined })
             .catch(e => console.error(`fetch GET failed: ${e}`));
 
             switch (data.status) {
                 case "done":
                     // Pull out the result data
-                    clearInterval(interval);
+                    // clearInterval(interval);
                     resolve( {x: 0, y: 0} ); //TODO: Replace with actual result
                     break;
                 case "error":
-                    clearInterval(interval);
+                    // clearInterval(interval);
                     reject(new Error("Backend failed to process frame"));
                     break;
             }
@@ -53,13 +52,13 @@ async function getResult(jobId) {
 }
 
 async function getFruitCoordinates(frame) {
-    return [{x: 600, y: 300}];
-    // return await processFrame(frame)
-    //     .then(jobId => getResult(jobId))
-    //     .catch(e => console.error(`Failed to get fruit coordinates: ${e}`));
+    // return [{x: 600, y: 300}];
+    return await processFrame(frame)
+        .then(jobId => getResult(jobId))
+        .catch(e => console.error(`Failed to get fruit coordinates: ${e}`));
 }
 
-export default function useGameAuto(playing, sliceFunc) {
+export default function useGameAuto(playing, sliceFunc, pageRef) {
     const sliceRef = useRef(sliceFunc);
     useEffect(() => {
         sliceRef.current = sliceFunc;
@@ -71,10 +70,10 @@ export default function useGameAuto(playing, sliceFunc) {
         // When it thinks
         async function onThink() {
             // Capture an image of the game
-            const image = getImageOfGame();
+            const image = await getImageOfGame(pageRef.current);
 
             // With the image of the game, get the locations of the fruit
-            const coordinates = await getFruitCoordinates(image);
+            const coordinates = await getFruitCoordinates(image) || [];
             // Take the data and call slice on the coordinates
             coordinates.forEach(({x, y}) => {
                 sliceRef.current(x, y)
@@ -88,5 +87,5 @@ export default function useGameAuto(playing, sliceFunc) {
         return () => {
             clearInterval(thinkInterval);
         }
-    }, [playing])
+    }, [playing, pageRef])
 }
