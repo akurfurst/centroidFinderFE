@@ -6,6 +6,7 @@ import { Apple, Bomb, Watermelon } from "../FruitNinja/fruit"
 import useGameLoop from "../hooks/useGameLoop";
 import useGameState from "../hooks/useGameState";
 import useGameFruits from "../hooks/useGameFruits";
+import useGameAuto from "../hooks/useGameAuto";
 
 // Game Constants
 
@@ -67,7 +68,10 @@ export default function FruitPage() {
     } = useGameState(clearFruits);
     
     const nextSpawnTick = useRef(0);
+    // The part that makes the game run
     useGameLoop(playing, TICK_RATE, onTick);
+    // The part that makes the computer play the game
+    useGameAuto(playing, slicePosition);
 
     // Runs every tick
     function onTick(tick) {
@@ -120,7 +124,7 @@ export default function FruitPage() {
         const canvas = canvasRef.current;
         if (canvas == null) return;
         const context = canvas.getContext('2d');
-
+        
         const slicedFruits = [];
         fruits.forEach(fruit => {
             // If Fruit is at position
