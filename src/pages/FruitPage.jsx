@@ -67,10 +67,10 @@ export default function FruitPage() {
     } = useGameState(clearFruits);
     
     const nextSpawnTick = useRef(0);
-    const { tick } = useGameLoop(playing, TICK_RATE, onTick);
+    useGameLoop(playing, TICK_RATE, onTick);
 
     // Runs every tick
-    function onTick() {
+    function onTick(tick) {
         if (nextSpawnTick.current <= tick) {
             spawnRandomFruit();
             nextSpawnTick.current = tick + SPAWN_INTERVAL
