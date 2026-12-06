@@ -2,12 +2,12 @@
 // It's the brain, insane. Membrane. heh, yeah.
 // I'll call him Brian
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getImageOfGame } from "../FruitNinja/imageFinder";
 
 // How often a frame is processed
 // Thinks per second
-const THINK_RATE = 15;
+const THINK_RATE = 25;
 
 async function getFruitCoordinates(image) {
     // return [{x: 600, y: 300}];
@@ -21,6 +21,7 @@ async function getFruitCoordinates(image) {
 }
 
 export default function useGameAuto(playing, sliceFunc, pageRef) {
+    const [coordinate, setCoordinate] = useState([]);
     const sliceRef = useRef(sliceFunc);
     useEffect(() => {
         sliceRef.current = sliceFunc;
@@ -36,6 +37,7 @@ export default function useGameAuto(playing, sliceFunc, pageRef) {
 
             // With the image of the game, get the locations of the fruit
             const coordinates = await getFruitCoordinates(image) || [];
+            setCoordinate(coordinates);
             // Take the data and call slice on the coordinates
             coordinates.forEach(({x, y}) => {
                 sliceRef.current(x * 8, y * 8)
@@ -50,4 +52,6 @@ export default function useGameAuto(playing, sliceFunc, pageRef) {
             clearInterval(thinkInterval);
         }
     }, [playing, pageRef])
+
+    return coordinate;
 }

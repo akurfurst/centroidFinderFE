@@ -71,7 +71,7 @@ export default function FruitPage() {
     // The part that makes the game run
     useGameLoop(playing, TICK_RATE, onTick);
     // The part that makes the computer play the game
-    useGameAuto(playing, slicePosition, canvasRef);
+    const coordinates = useGameAuto(playing, slicePosition, canvasRef);
 
     // Runs every tick
     function onTick(tick) {
@@ -121,7 +121,7 @@ export default function FruitPage() {
 
     // "Slices" the coordinate point, removing fruit overlapping the point
     function slicePosition(x, y) {
-        console.log(`Slicing at x: ${x}, y: ${y}`)
+        //console.log(`Slicing at x: ${x}, y: ${y}`)
         const canvas = canvasRef.current;
         if (canvas == null) return;
         const context = canvas.getContext('2d');
@@ -172,6 +172,11 @@ export default function FruitPage() {
                     <div>
                         <canvas onClick={handleCanvasClick} className="fruit-canvas" ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
                     </div>
+                    <ul>
+                        {coordinates.map(({x, y}, i) => (
+                            <li key={i}>X: {x * 8}, Y: {y * 8}</li>
+                        ))}
+                    </ul>
                 </div>}
             </main>
         </>
