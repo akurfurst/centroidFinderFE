@@ -121,6 +121,7 @@ export default function FruitPage() {
 
     // "Slices" the coordinate point, removing fruit overlapping the point
     function slicePosition(x, y) {
+        console.log(`Slicing at x: ${x}, y: ${y}`)
         const canvas = canvasRef.current;
         if (canvas == null) return;
         const context = canvas.getContext('2d');

@@ -4,8 +4,8 @@ import { toBlob } from "html-to-image";
 export async function getImageOfGame(element) {
     const blob = await toBlob(element, { 
         pixelRatio: 1, 
-        canvasWidth: element.width, 
-        canvasHeight: element.height 
+        canvasWidth: element.width / 8, 
+        canvasHeight: element.height / 8 
     });
 
     return blob;

@@ -7,7 +7,7 @@ import { getImageOfGame } from "../FruitNinja/imageFinder";
 
 // How often a frame is processed
 // Thinks per second
-const THINK_RATE = 5;
+const THINK_RATE = 15;
 
 async function getFruitCoordinates(image) {
     // return [{x: 600, y: 300}];
@@ -38,7 +38,7 @@ export default function useGameAuto(playing, sliceFunc, pageRef) {
             const coordinates = await getFruitCoordinates(image) || [];
             // Take the data and call slice on the coordinates
             coordinates.forEach(({x, y}) => {
-                sliceRef.current(x, y)
+                sliceRef.current(x * 8, y * 8)
         });
         }
 
