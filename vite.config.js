@@ -13,6 +13,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
+      '/fruits': backendProxy,
       '/api': backendProxy,
       '/process': backendProxy,
       '/thumbnail': backendProxy
