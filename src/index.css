@@ -6,6 +6,7 @@
 
 body {
   margin: 0;
+  background-color: #343a47;
 }
 
 main {
@@ -86,4 +87,49 @@ nav {
 
 .fruit-canvas {
   border: 2px solid black;
+}
+
+main.fruit-page {
+  box-sizing: border-box;
+  width: min(100%, 1300px);
+  min-height: calc(100vh - 2rem);
+  color: #f2f3f5;
+  background-color: #242832;
+}
+
+.fruit-game {
+  width: 100%;
+}
+
+.fruit-lives {
+  margin: 0 0 0.75rem;
+}
+
+.fruit-canvas-container {
+  overflow-x: auto;
+}
+
+.fruit-page .fruit-canvas {
+  display: block;
+  border-color: #7c8799;
+}
+
+.fruit-coordinates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  height: 200px;
+}
+
+.fruit-coordinates section {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background-color: #343a47;
+  overflow-x: auto;
+}
+
+.fruit-coordinates h2 {
+  margin: 0;
+  font-size: 1rem;
 }

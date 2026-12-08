@@ -11,17 +11,22 @@ const THINK_RATE = 25;
 
 async function getFruitCoordinates(image) {
     // return [{x: 600, y: 300}];
-    return await fetch("/fruits/process", {
+    const res = await fetch("/fruits/process", {
         method: "POST",
         body: image,
-    })
-    .then(res => res.ok && res.json())
-    .then(data => data.coordinates)
-    .catch(e => console.error(`Failed to get fruit coordinates: ${e}`));
+    });
+    if (!res.ok) throw new Error(`Processing failed: ${res.status}`);
+
+    const data = await res.json();
+    return {
+        coordinates: data.coordinates,
+        bombCoordinates: data.bombCoordinates,
+    };
 }
 
 export default function useGameAuto(playing, sliceFunc, pageRef) {
     const [coordinate, setCoordinate] = useState([]);
+    const [bombs, setBombs] = useState([]);
     const sliceRef = useRef(sliceFunc);
     useEffect(() => {
         sliceRef.current = sliceFunc;
@@ -36,11 +41,23 @@ export default function useGameAuto(playing, sliceFunc, pageRef) {
             const image = await getImageOfGame(pageRef.current);
 
             // With the image of the game, get the locations of the fruit
-            const coordinates = await getFruitCoordinates(image) || [];
+            const {coordinates, bombCoordinates} = await getFruitCoordinates(image) || [];
             setCoordinate(coordinates);
+            setBombs(bombCoordinates);
             // Take the data and call slice on the coordinates
             coordinates.forEach(({x, y}) => {
-                sliceRef.current(x * 8, y * 8)
+                const sliceX = x * 8;
+                const sliceY = y * 8;
+
+                const bombAtSlicePoint = bombCoordinates.some(bomb => {
+                    const dx = sliceX - bomb.x * 8;
+                    const dy = sliceY - bomb.y * 8;
+                    return Math.hypot(dx, dy) <= 75;
+                });
+
+            if (!bombAtSlicePoint) {
+                sliceRef.current(sliceX, sliceY);
+            }
         });
         }
 
@@ -53,5 +70,5 @@ export default function useGameAuto(playing, sliceFunc, pageRef) {
         }
     }, [playing, pageRef])
 
-    return coordinate;
+    return [coordinate, bombs];
 }

@@ -99,6 +99,10 @@ export class Bomb extends Fruit {
         return true;
     }
 
+    get color() {
+        return "#5d5d5d"
+    }
+
     get path() {
         const path = new Path2D();
         path.ellipse(
@@ -145,6 +149,24 @@ export class Watermelon extends Fruit {
             this.position.x,
             this.position.y,
             75, // Width
+            55, // Height
+            0, // Rotation
+            0,
+            Math.PI * 2
+        )
+        return path;
+    }
+}
+
+export class Banana extends Fruit {
+    get color(){return "#ffff00"}
+
+    get path() {
+        const path = new Path2D();
+        path.ellipse(
+            this.position.x,
+            this.position.y,
+            25, // Width
             55, // Height
             0, // Rotation
             0,

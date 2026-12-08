@@ -1,7 +1,7 @@
 import { useRef } from "react";
 
 import { getRandom, getRandomFromRange } from "../FruitNinja/random";
-import { Apple, Bomb, Watermelon } from "../FruitNinja/fruit"
+import { Apple, Banana, Bomb, Watermelon } from "../FruitNinja/fruit"
 
 import useGameLoop from "../hooks/useGameLoop";
 import useGameState from "../hooks/useGameState";
@@ -11,7 +11,7 @@ import useGameAuto from "../hooks/useGameAuto";
 // Game Constants
 
 // The fruits that can be spawned
-const Fruits = [Apple, Bomb, Watermelon]
+const Fruits = [Apple, Bomb, Watermelon, Banana]
 
 // The game canvas size
 const CANVAS_WIDTH = 1200;
@@ -21,7 +21,7 @@ const CANVAS_HEIGHT = 600;
 const TICK_RATE = 50;
 
 // Ticks between spawns
-const SPAWN_INTERVAL = 50;
+const SPAWN_INTERVAL = 25;
 
 // Randomization Methods
 
@@ -71,7 +71,7 @@ export default function FruitPage() {
     // The part that makes the game run
     useGameLoop(playing, TICK_RATE, onTick);
     // The part that makes the computer play the game
-    const coordinates = useGameAuto(playing, slicePosition, canvasRef);
+    const [coordinates, bombCoordinates] = useGameAuto(playing, slicePosition, canvasRef);
 
     // Runs every tick
     function onTick(tick) {
@@ -114,9 +114,12 @@ export default function FruitPage() {
 
     // Spawns a random fruit
     function spawnRandomFruit() {
-        const spawnType = getRandomFruit();
-        const spawnPosition = getRandomSpawn();
-        addFruit(spawnType, spawnPosition);
+        for(let i = 0; i < 1; i++){
+            const spawnType = getRandomFruit();
+            const spawnPosition = getRandomSpawn();
+            addFruit(spawnType, spawnPosition);  
+        }
+        
     }
 
     // "Slices" the coordinate point, removing fruit overlapping the point
@@ -161,22 +164,35 @@ export default function FruitPage() {
 
     return (
         <>
-            <main>
+            <main className="fruit-page">
                 <h1>Fruit</h1>
                 {!playing && <div>
                     {lives <= 0 && <p>You Lost!</p>}
                     <button onClick={startGame}>Start</button>
                 </div>}
-                {playing && <div>
-                    <span>{lives}</span>
-                    <div>
+                {playing && <div className="fruit-game">
+                    <p className="fruit-lives">Lives: {lives}</p>
+                    <div className="fruit-canvas-container">
                         <canvas onClick={handleCanvasClick} className="fruit-canvas" ref={canvasRef} width={CANVAS_WIDTH} height={CANVAS_HEIGHT} />
                     </div>
-                    <ul>
-                        {coordinates.map(({x, y}, i) => (
-                            <li key={i}>X: {x * 8}, Y: {y * 8}</li>
-                        ))}
-                    </ul>
+                    <div className="fruit-coordinates">
+                        <section>
+                            <h2>Fruits</h2>
+                            <ul>
+                                {coordinates && coordinates.map(({x, y}, i) => (
+                                    <li key={i}>X: {x * 8}, Y: {y * 8}</li>
+                                ))}
+                            </ul>
+                        </section>
+                        <section>
+                            <h2>Bombs</h2>
+                            <ul>
+                                {bombCoordinates && bombCoordinates.map(({x, y}, i) => (
+                                    <li key={i}>X: {x * 8}, Y: {y * 8}</li>
+                                ))}
+                            </ul>
+                        </section>
+                    </div>
                 </div>}
             </main>
         </>
